@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 14: JS Functions & Arrow Functions</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+      line-height: 1.5;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      margin-top: 26px;
+      margin-bottom: 8px;
+      font-size: 16px;
+      color: #1e293b;
+    }
+
+    pre {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Day 14: Loop Programs Using Functions &amp; Arrow Functions</h1>
+  <div id="output"></div>
+
+  <script>
+    const outputEl = document.getElementById("output");
+
+    function renderComparison(title, fnResult, arrowResult) {
+      const h2 = document.createElement("h2");
+      h2.textContent = title;
+
+      const pre = document.createElement("pre");
+      const text = [
+        `Task 1 (Function)       : ${fnResult}`,
+        `Task 2 (Arrow Function) : ${arrowResult}`
+      ].join("\n");
+      pre.textContent = text;
+
+      outputEl.appendChild(h2);
+      outputEl.appendChild(pre);
+      console.log(title + "\n" + text);
+    }
+
+    // Shared helpers
+    function calcFactorial(n) {
+      let res = 1;
+      for (let i = 2; i <= n; i++) res *= i;
+      return res;
+    }
+
+    const calcFactorialArrow = (n) => {
+      let res = 1;
+      for (let i = 2; i <= n; i++) res *= i;
+      return res;
+    };
+
+    function checkPrimeNum(n) {
+      if (n < 2) return false;
+      for (let i = 2; i <= Math.sqrt(n); i++) {
+        if (n % i === 0) return false;
+      }
+      return true;
+    }
+
+    const checkPrimeNumArrow = (n) => {
+      if (n < 2) return false;
+      for (let i = 2; i <= Math.sqrt(n); i++) {
+        if (n % i === 0) return false;
+      }
+      return true;
+    };
+
+    function checkArmstrongNum(n) {
+      const len = String(n).length;
+      let sum = 0;
+      for (let t = n; t > 0; t = Math.floor(t / 10)) {
+        sum += Math.pow(t % 10, len);
+      }
+      return sum === n;
+    }
+
+    const checkArmstrongNumArrow = (n) => {
+      const len = String(n).length;
+      let sum = 0;
+      for (let t = n; t > 0; t = Math.floor(t / 10)) {
+        sum += Math.pow(t % 10, len);
+      }
+      return sum === n;
+    };
+
+    // Task 1: Series 1 to 20
+    function series1To20() {
+      const arr = [];
+      for (let i = 1; i <= 20; i++) arr.push(i);
+      return arr.join(" ");
+    }
+    const series1To20Arrow = () => {
+      const arr = [];
+      for (let i = 1; i <= 20; i++) arr.push(i);
+      return arr.join(" ");
+    };
+    renderComparison("1. Series 1 to 20", series1To20(), series1To20Arrow());
+
+    // Task 2: Odd series 1 to 20
+    function oddSeries1To20() {
+      const arr = [];
+      for (let i = 1; i <= 20; i += 2) arr.push(i);
+      return arr.join(" ");
+    }
+    const oddSeries1To20Arrow = () => {
+      const arr = [];
+      for (let i = 1; i <= 20; i += 2) arr.push(i);
+      return arr.join(" ");
+    };
+    renderComparison("2. Odd Series 1 to 20", oddSeries1To20(), oddSeries1To20Arrow());
+
+    // Task 3: Even series 0 to 20
+    function evenSeries0To20() {
+      const arr = [];
+      for (let i = 0; i <= 20; i += 2) arr.push(i);
+      return arr.join(" ");
+    }
+    const evenSeries0To20Arrow = () => {
+      const arr = [];
+      for (let i = 0; i <= 20; i += 2) arr.push(i);
+      return arr.join(" ");
+    };
+    renderComparison("3. Even Series 0 to 20", evenSeries0To20(), evenSeries0To20Arrow());
+
+    // Task 4: Multiples of 5 series (0 to 25)
+    function seriesOf5() {
+      const arr = [];
+      for (let i = 0; i <= 25; i += 5) arr.push(i);
+      return arr.join(" ");
+    }
+    const seriesOf5Arrow = () => {
+      const arr = [];
+      for (let i = 0; i <= 25; i += 5) arr.push(i);
+      return arr.join(" ");
+    };
+    renderComparison("4. Series of 5 (0 to 25)", seriesOf5(), seriesOf5Arrow());
+
+    // Task 5: Sum 1 + 2 + ... + 10
+    function sumNatural(n) {
+      let sum = 0;
+      for (let i = 1; i <= n; i++) sum += i;
+      return sum;
+    }
+    const sumNaturalArrow = (n) => {
+      let sum = 0;
+      for (let i = 1; i <= n; i++) sum += i;
+      return sum;
+    };
+    renderComparison("5. Sum 1 + 2 + ... + 10", sumNatural(10), sumNaturalArrow(10));
+
+    // Task 6: Sum of even 0 + 2 + ... + 20
+    function sumEven(n) {
+      let sum = 0;
+      for (let i = 0; i <= n; i += 2) sum += i;
+      return sum;
+    }
+    const sumEvenArrow = (n) => {
+      let sum = 0;
+      for (let i = 0; i <= n; i += 2) sum += i;
+      return sum;
+    };
+    renderComparison("6. Sum 0 + 2 + ... + 20", sumEven(20), sumEvenArrow(20));
+
+    // Task 7: Sum of odd 1 + 3 + ... + 19
+    function sumOdd(n) {
+      let sum = 0;
+      for (let i = 1; i <= n; i += 2) sum += i;
+      return sum;
+    }
+    const sumOddArrow = (n) => {
+      let sum = 0;
+      for (let i = 1; i <= n; i += 2) sum += i;
+      return sum;
+    };
+    renderComparison("7. Sum 1 + 3 + ... + 19", sumOdd(19), sumOddArrow(19));
+
+    // Task 8: Sum of multiples of 5 (0 + 5 + ... + 25)
+    function sumMultiplesOf5(n) {
+      let sum = 0;
+      for (let i = 0; i <= n; i += 5) sum += i;
+      return sum;
+    }
+    const sumMultiplesOf5Arrow = (n) => {
+      let sum = 0;
+      for (let i = 0; i <= n; i += 5) sum += i;
+      return sum;
+    };
+    renderComparison("8. Sum 0 + 5 + ... + 25", sumMultiplesOf5(25), sumMultiplesOf5Arrow(25));
+
+    // Task 9: 1/1! + 2/2! + 3/3! + 4/4!
+    function seriesFactAll(terms) {
+      let total = 0;
+      for (let i = 1; i <= terms; i++) total += i / calcFactorial(i);
+      return total.toFixed(4);
+    }
+    const seriesFactAllArrow = (terms) => {
+      let total = 0;
+      for (let i = 1; i <= terms; i++) total += i / calcFactorialArrow(i);
+      return total.toFixed(4);
+    };
+    renderComparison("9. 1/1! + 2/2! + 3/3! + 4/4!", seriesFactAll(4), seriesFactAllArrow(4));
+
+    // Task 10: 0 + 2/2! + 4/4! + 6/6!
+    function seriesFactEven(maxEven) {
+      let total = 0;
+      for (let i = 0; i <= maxEven; i += 2) {
+        if (i > 0) total += i / calcFactorial(i);
+      }
+      return total.toFixed(4);
+    }
+    const seriesFactEvenArrow = (maxEven) => {
+      let total = 0;
+      for (let i = 0; i <= maxEven; i += 2) {
+        if (i > 0) total += i / calcFactorialArrow(i);
+      }
+      return total.toFixed(4);
+    };
+    renderComparison("10. 0 + 2/2! + 4/4! + 6/6!", seriesFactEven(6), seriesFactEvenArrow(6));
+
+    // Task 11: 1/1! + 3/3! + 5/5!
+    function seriesFactOdd(maxOdd) {
+      let total = 0;
+      for (let i = 1; i <= maxOdd; i += 2) total += i / calcFactorial(i);
+      return total.toFixed(4);
+    }
+    const seriesFactOddArrow = (maxOdd) => {
+      let total = 0;
+      for (let i = 1; i <= maxOdd; i += 2) total += i / calcFactorialArrow(i);
+      return total.toFixed(4);
+    };
+    renderComparison("11. 1/1! + 3/3! + 5/5!", seriesFactOdd(5), seriesFactOddArrow(5));
+
+    // Task 12: Factorial of 5
+    function factorialOf5() {
+      return calcFactorial(5);
+    }
+    const factorialOf5Arrow = () => calcFactorialArrow(5);
+    renderComparison("12. Factorial of 5", factorialOf5(), factorialOf5Arrow());
+
+    // Task 13: Prime check for 29
+    function isPrimeMsg(n) {
+      return checkPrimeNum(n) ? `${n} is Prime` : `${n} is Not Prime`;
+    }
+    const isPrimeMsgArrow = (n) => (checkPrimeNumArrow(n) ? `${n} is Prime` : `${n} is Not Prime`);
+    renderComparison("13. Prime Check (29)", isPrimeMsg(29), isPrimeMsgArrow(29));
+
+    // Task 14: Prime series 1 to 30
+    function primeSeries(limit) {
+      const primes = [];
+      for (let i = 1; i <= limit; i++) {
+        if (checkPrimeNum(i)) primes.push(i);
+      }
+      return primes.join(" ");
+    }
+    const primeSeriesArrow = (limit) => {
+      const primes = [];
+      for (let i = 1; i <= limit; i++) {
+        if (checkPrimeNumArrow(i)) primes.push(i);
+      }
+      return primes.join(" ");
+    };
+    renderComparison("14. Prime Series (1 to 30)", primeSeries(30), primeSeriesArrow(30));
+
+    // Task 15: Armstrong check for 153
+    function isArmstrongMsg(n) {
+      return checkArmstrongNum(n) ? `${n} is Armstrong` : `${n} is Not Armstrong`;
+    }
+    const isArmstrongMsgArrow = (n) => (checkArmstrongNumArrow(n) ? `${n} is Armstrong` : `${n} is Not Armstrong`);
+    renderComparison("15. Armstrong Check (153)", isArmstrongMsg(153), isArmstrongMsgArrow(153));
+
+    // Task 16: Armstrong series 1 to 500
+    function armstrongSeries(limit) {
+      const list = [];
+      for (let i = 1; i <= limit; i++) {
+        if (checkArmstrongNum(i)) list.push(i);
+      }
+      return list.join(" ");
+    }
+    const armstrongSeriesArrow = (limit) => {
+      const list = [];
+      for (let i = 1; i <= limit; i++) {
+        if (checkArmstrongNumArrow(i)) list.push(i);
+      }
+      return list.join(" ");
+    };
+    renderComparison("16. Armstrong Series (1 to 500)", armstrongSeries(500), armstrongSeriesArrow(500));
+
+    // Task 17: Fibonacci series (8 terms)
+    function fibonacciSeries(terms) {
+      const seq = [];
+      let a = 0, b = 1;
+      for (let i = 0; i < terms; i++) {
+        seq.push(a);
+        [a, b] = [b, a + b];
+      }
+      return seq.join(" ");
+    }
+    const fibonacciSeriesArrow = (terms) => {
+      const seq = [];
+      let a = 0, b = 1;
+      for (let i = 0; i < terms; i++) {
+        seq.push(a);
+        [a, b] = [b, a + b];
+      }
+      return seq.join(" ");
+    };
+    renderComparison("17. Fibonacci Series (8 terms)", fibonacciSeries(8), fibonacciSeriesArrow(8));
+
+    // Task 18: Multiplication table of 5
+    function tableOf5() {
+      const rows = [];
+      for (let i = 1; i <= 10; i++) rows.push(`${i} * 5 = ${i * 5}`);
+      return rows.join(" | ");
+    }
+    const tableOf5Arrow = () => {
+      const rows = [];
+      for (let i = 1; i <= 10; i++) rows.push(`${i} * 5 = ${i * 5}`);
+      return rows.join(" | ");
+    };
+    renderComparison("18. Table of 5", tableOf5(), tableOf5Arrow());
+
+    // Task 19: Sum of digits of 12345
+    function sumOfDigits(n) {
+      let sum = 0;
+      for (let t = n; t > 0; t = Math.floor(t / 10)) sum += t % 10;
+      return sum;
+    }
+    const sumOfDigitsArrow = (n) => {
+      let sum = 0;
+      for (let t = n; t > 0; t = Math.floor(t / 10)) sum += t % 10;
+      return sum;
+    };
+    renderComparison("19. Sum of Digits (12345)", sumOfDigits(12345), sumOfDigitsArrow(12345));
+
+    // Task 20: Palindrome check (BAAB, MALAYALAM)
+    function palindromeCheck(words) {
+      return words.map((str) => {
+        let rev = "";
+        for (let i = str.length - 1; i >= 0; i--) rev += str[i];
+        return `${str} -> ${rev === str ? "Palindrome" : "Not Palindrome"}`;
+      }).join(", ");
+    }
+    const palindromeCheckArrow = (words) => words.map((str) => {
+      let rev = "";
+      for (let i = str.length - 1; i >= 0; i--) rev += str[i];
+      return `${str} -> ${rev === str ? "Palindrome" : "Not Palindrome"}`;
+    }).join(", ");
+    renderComparison(
+      "20. Palindrome Check (BAAB, MALAYALAM)",
+      palindromeCheck(["BAAB", "MALAYALAM"]),
+      palindromeCheckArrow(["BAAB", "MALAYALAM"])
+    );
+  </script>
+</body>
+</html>

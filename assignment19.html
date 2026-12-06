@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS DOM Events &amp; Event Listeners</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+      line-height: 1.5;
+      background-color: #f8fafc;
+      color: #0f172a;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body.dark {
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+
+    body.dark section {
+      background-color: #1e293b;
+      border-color: #334155;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-top: 32px;
+      margin-bottom: 12px;
+    }
+
+    section {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 8px 14px;
+      margin-right: 8px;
+      cursor: pointer;
+    }
+
+    input, textarea {
+      padding: 8px;
+      margin-right: 8px;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+    }
+
+    .hover-box {
+      width: 220px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #e2e8f0;
+      color: #0f172a;
+      border-radius: 6px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .gallery-img {
+      display: block;
+      width: 240px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .error-msg {
+      color: #dc2626;
+      font-weight: bold;
+    }
+
+    .success-msg {
+      color: #16a34a;
+      font-weight: bold;
+    }
+
+    ul.clickable-list li {
+      cursor: pointer;
+      padding: 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Part 1: DOM Events Tasks (1 to 10)</h1>
+
+  <section>
+    <h2>DOM Event 1: Button Click</h2>
+    <button id="de1-btn">Click Me</button>
+    <p id="de1-out"></p>
+  </section>
+
+  <section>
+    <h2>DOM Event 2: Change Text Color</h2>
+    <p id="de2-para">Watch this paragraph change color on click.</p>
+    <button id="de2-btn">Change Color</button>
+  </section>
+
+  <section>
+    <h2>DOM Event 3: Show Input Value</h2>
+    <input type="text" id="de3-input" placeholder="Type something..." />
+    <button id="de3-btn">Show Value</button>
+    <p id="de3-out"></p>
+  </section>
+
+  <section>
+    <h2>DOM Event 4: Count Clicks</h2>
+    <button id="de4-btn">Count Clicks</button>
+    <p id="de4-out">Clicks: 0</p>
+  </section>
+
+  <section>
+    <h2>DOM Event 5: Mouse Hover</h2>
+    <div id="de5-box" class="hover-box">Move Mouse Over Me</div>
+  </section>
+
+  <section>
+    <h2>DOM Event 6: Double-Click Event</h2>
+    <button id="de6-btn">Double-Click Me</button>
+  </section>
+
+  <section>
+    <h2>DOM Event 7: Keyboard Event</h2>
+    <input type="text" id="de7-input" placeholder="Press any key..." />
+    <p id="de7-out">Last key pressed: none</p>
+  </section>
+
+  <section>
+    <h2>DOM Event 8: Hide and Show Text</h2>
+    <p id="de8-para">This text can be toggled between hidden and visible.</p>
+    <button id="de8-btn">Hide / Show</button>
+  </section>
+
+  <section>
+    <h2>DOM Event 9: Change Image</h2>
+    <img id="de9-img" class="gallery-img" src="https://picsum.photos/id/1015/300/200" alt="Landscape view" />
+    <button id="de9-btn">Change Image</button>
+  </section>
+
+  <section>
+    <h2>DOM Event 10: Focus and Blur</h2>
+    <input type="text" id="de10-input" placeholder="Focus in and out..." />
+    <p id="de10-out">Status: Blurred</p>
+  </section>
+
+  <h1>Part 2: Event Listener Tasks (1 to 10)</h1>
+
+  <section>
+    <h2>Event Listener 1: Button Click Counter</h2>
+    <button id="el1-btn">Increment</button>
+    <span id="el1-count">0</span>
+  </section>
+
+  <section>
+    <h2>Event Listener 2: Change Text</h2>
+    <p id="el2-para">Initial text before clicking.</p>
+    <button id="el2-btn">Set Hello, JavaScript!</button>
+  </section>
+
+  <section>
+    <h2>Event Listener 3: Toggle Dark Mode</h2>
+    <button id="el3-btn">Dark Mode</button>
+  </section>
+
+  <section>
+    <h2>Event Listener 4: Mouse Hover Effect</h2>
+    <div id="el4-box" class="hover-box">Hover Enter / Leave</div>
+  </section>
+
+  <section>
+    <h2>Event Listener 5: Live Input Display</h2>
+    <input type="text" id="el5-input" placeholder="Start typing..." />
+    <p id="el5-para"></p>
+  </section>
+
+  <section>
+    <h2>Event Listener 6: Character Counter</h2>
+    <textarea id="el6-textarea" rows="3" cols="40" placeholder="Type message..."></textarea>
+    <p id="el6-count">Characters: 0</p>
+  </section>
+
+  <section>
+    <h2>Event Listener 7: Form Validation</h2>
+    <form id="el7-form">
+      <input type="text" id="el7-name" placeholder="Your Name" />
+      <input type="email" id="el7-email" placeholder="Your Email" />
+      <button type="submit">Submit</button>
+    </form>
+    <p id="el7-msg"></p>
+  </section>
+
+  <section>
+    <h2>Event Listener 8: Keyboard Event (Enter Key)</h2>
+    <input type="text" id="el8-input" placeholder="Press Enter here..." />
+    <p id="el8-out"></p>
+  </section>
+
+  <section>
+    <h2>Event Listener 9: Add Items to a List</h2>
+    <input type="text" id="el9-input" placeholder="New list item..." />
+    <button id="el9-btn">Add</button>
+    <ul id="el9-list"></ul>
+  </section>
+
+  <section>
+    <h2>Event Listener 10: Event Delegation - Delete Items</h2>
+    <p>Click any list item below to remove it:</p>
+    <ul id="el10-list" class="clickable-list">
+      <li>First Task</li>
+      <li>Second Task</li>
+      <li>Third Task</li>
+      <li>Fourth Task</li>
+    </ul>
+  </section>
+
+  <script>
+    // Part 1 - DOM Event 1: Button Click
+    document.getElementById("de1-btn").addEventListener("click", () => {
+      document.getElementById("de1-out").textContent = "Hello, World!";
+    });
+
+    // Part 1 - DOM Event 2: Change Text Color
+    const de2Colors = ["#2563eb", "#dc2626", "#16a34a", "#9333ea"];
+    let de2Idx = 0;
+    document.getElementById("de2-btn").addEventListener("click", () => {
+      document.getElementById("de2-para").style.color = de2Colors[de2Idx % de2Colors.length];
+      de2Idx++;
+    });
+
+    // Part 1 - DOM Event 3: Show Input Value
+    document.getElementById("de3-btn").addEventListener("click", () => {
+      const val = document.getElementById("de3-input").value;
+      document.getElementById("de3-out").textContent = val;
+    });
+
+    // Part 1 - DOM Event 4: Count Clicks
+    let de4Clicks = 0;
+    document.getElementById("de4-btn").addEventListener("click", () => {
+      de4Clicks++;
+      document.getElementById("de4-out").textContent = `Clicks: ${de4Clicks}`;
+    });
+
+    // Part 1 - DOM Event 5: Mouse Hover
+    document.getElementById("de5-box").addEventListener("mousemove", (e) => {
+      e.currentTarget.style.backgroundColor = "#fde047";
+    });
+
+    // Part 1 - DOM Event 6: Double-Click Event
+    document.getElementById("de6-btn").addEventListener("dblclick", () => {
+      alert("Button was double-clicked!");
+    });
+
+    // Part 1 - DOM Event 7: Keyboard Event
+    document.getElementById("de7-input").addEventListener("keydown", (e) => {
+      document.getElementById("de7-out").textContent = `Last key pressed: ${e.key}`;
+    });
+
+    // Part 1 - DOM Event 8: Hide and Show Text
+    document.getElementById("de8-btn").addEventListener("click", () => {
+      const para = document.getElementById("de8-para");
+      para.style.display = para.style.display === "none" ? "block" : "none";
+    });
+
+    // Part 1 - DOM Event 9: Change Image
+    const images = [
+      "https://picsum.photos/id/1015/300/200",
+      "https://picsum.photos/id/1018/300/200",
+      "https://picsum.photos/id/1043/300/200"
+    ];
+    let imgIdx = 0;
+    document.getElementById("de9-btn").addEventListener("click", () => {
+      imgIdx = (imgIdx + 1) % images.length;
+      document.getElementById("de9-img").src = images[imgIdx];
+    });
+
+    // Part 1 - DOM Event 10: Focus and Blur
+    const de10Input = document.getElementById("de10-input");
+    de10Input.addEventListener("focus", () => {
+      de10Input.style.borderColor = "#2563eb";
+      document.getElementById("de10-out").textContent = "Status: Focused";
+    });
+    de10Input.addEventListener("blur", () => {
+      de10Input.style.borderColor = "#94a3b8";
+      document.getElementById("de10-out").textContent = "Status: Blurred";
+    });
+
+    // Part 2 - Event Listener 1: Button Click Counter
+    let el1Counter = 0;
+    document.getElementById("el1-btn").addEventListener("click", () => {
+      el1Counter += 1;
+      document.getElementById("el1-count").textContent = el1Counter;
+    });
+
+    // Part 2 - Event Listener 2: Change Text
+    document.getElementById("el2-btn").addEventListener("click", () => {
+      document.getElementById("el2-para").textContent = "Hello, JavaScript!";
+    });
+
+    // Part 2 - Event Listener 3: Toggle Dark Mode
+    document.getElementById("el3-btn").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+    });
+
+    // Part 2 - Event Listener 4: Mouse Hover Effect
+    const el4Box = document.getElementById("el4-box");
+    el4Box.addEventListener("mouseenter", () => {
+      el4Box.style.backgroundColor = "#38bdf8";
+    });
+    el4Box.addEventListener("mouseleave", () => {
+      el4Box.style.backgroundColor = "#e2e8f0";
+    });
+
+    // Part 2 - Event Listener 5: Live Input Display
+    document.getElementById("el5-input").addEventListener("input", (e) => {
+      document.getElementById("el5-para").textContent = e.target.value;
+    });
+
+    // Part 2 - Event Listener 6: Character Counter
+    document.getElementById("el6-textarea").addEventListener("input", (e) => {
+      document.getElementById("el6-count").textContent = `Characters: ${e.target.value.length}`;
+    });
+
+    // Part 2 - Event Listener 7: Form Validation
+    document.getElementById("el7-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameVal = document.getElementById("el7-name").value.trim();
+      const emailVal = document.getElementById("el7-email").value.trim();
+      const msgEl = document.getElementById("el7-msg");
+
+      if (!nameVal || !emailVal) {
+        msgEl.textContent = "Please fill out both name and email.";
+        msgEl.className = "error-msg";
+      } else {
+        msgEl.textContent = "Form submitted successfully!";
+        msgEl.className = "success-msg";
+      }
+    });
+
+    // Part 2 - Event Listener 8: Keyboard Event
+    document.getElementById("el8-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        document.getElementById("el8-out").textContent = "You pressed Enter!";
+      }
+    });
+
+    // Part 2 - Event Listener 9: Add Items to a List
+    document.getElementById("el9-btn").addEventListener("click", () => {
+      const input = document.getElementById("el9-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const li = document.createElement("li");
+      li.textContent = text;
+      document.getElementById("el9-list").appendChild(li);
+      input.value = "";
+      input.focus();
+    });
+
+    // Part 2 - Event Listener 10: Event Delegation - Delete Items
+    document.getElementById("el10-list").addEventListener("click", (e) => {
+      if (e.target.tagName === "LI") {
+        e.target.remove();
+      }
+    });
+  </script>
+</body>
+</html>

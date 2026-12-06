@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 15: JS Built-in Functions &amp; Arrays</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+      line-height: 1.5;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      margin-top: 26px;
+      margin-bottom: 8px;
+      font-size: 16px;
+      color: #1e293b;
+    }
+
+    pre {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Day 15: JS Built-in Functions &amp; Arrays Assignment</h1>
+  <div id="output"></div>
+
+  <script>
+    const outputEl = document.getElementById("output");
+
+    function renderTask(title, details) {
+      const h2 = document.createElement("h2");
+      h2.textContent = title;
+
+      const pre = document.createElement("pre");
+      pre.textContent = details;
+
+      outputEl.appendChild(h2);
+      outputEl.appendChild(pre);
+      console.log(title + "\n" + details);
+    }
+
+    // Task 1: Add an Element in an Array (push)
+    const arr1 = [10, 20, 30];
+    arr1.push(40);
+    renderTask("1. Add an Element in an Array (push)", `Array after push(40): [${arr1.join(", ")}]`);
+
+    // Task 2: Remove the Last Element (pop)
+    const arr2 = [10, 20, 30, 40];
+    const removedLast = arr2.pop();
+    renderTask("2. Remove the Last Element (pop)", `Removed: ${removedLast}\nRemaining Array: [${arr2.join(", ")}]`);
+
+    // Task 3: Add an Element at the Beginning (unshift)
+    const arr3 = [20, 30, 40];
+    arr3.unshift(10);
+    renderTask("3. Add an Element at the Beginning (unshift)", `Array after unshift(10): [${arr3.join(", ")}]`);
+
+    // Task 4: Remove the First Element (shift)
+    const arr4 = [10, 20, 30, 40];
+    const removedFirst = arr4.shift();
+    renderTask("4. Remove the First Element (shift)", `Removed: ${removedFirst}\nRemaining Array: [${arr4.join(", ")}]`);
+
+    // Task 5: Display All Elements (forEach / join)
+    const arr5 = ["HTML", "CSS", "JavaScript", "DOM"];
+    let eachText = "";
+    arr5.forEach((item, index) => {
+      eachText += `Index ${index}: ${item}\n`;
+    });
+    renderTask("5. Display All Elements", `Joined: ${arr5.join(", ")}\n${eachText.trim()}`);
+
+    // Task 6: Find the Sum of Array Elements (reduce)
+    const arr6 = [12, 25, 8, 15, 30];
+    const sum6 = arr6.reduce((acc, curr) => acc + curr, 0);
+    renderTask("6. Find the Sum of Array Elements (reduce)", `Array: [${arr6.join(", ")}]\nSum: ${sum6}`);
+
+    // Task 7: Find the Largest Number in an Array (Math.max / reduce)
+    const arr7 = [42, 19, 87, 5, 63];
+    const largestMax = Math.max(...arr7);
+    const largestReduce = arr7.reduce((max, curr) => (curr > max ? curr : max), arr7[0]);
+    renderTask(
+      "7. Find the Largest Number in an Array",
+      `Array: [${arr7.join(", ")}]\nLargest (Math.max): ${largestMax}\nLargest (reduce): ${largestReduce}`
+    );
+
+    // Task 8: Count Even and Odd Numbers (filter)
+    const arr8 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    const evenCount = arr8.filter((n) => n % 2 === 0).length;
+    const oddCount = arr8.filter((n) => n % 2 !== 0).length;
+    renderTask(
+      "8. Count Even and Odd Numbers",
+      `Array: [${arr8.join(", ")}]\nEven Count: ${evenCount}\nOdd Count: ${oddCount}`
+    );
+
+    // Task 9: Print Array Elements in Reverse Order (reverse / toReversed)
+    const arr9 = [100, 200, 300, 400, 500];
+    const reversed9 = [...arr9].reverse();
+    renderTask(
+      "9. Print Array Elements in Reverse Order",
+      `Original: [${arr9.join(", ")}]\nReversed: [${reversed9.join(", ")}]`
+    );
+
+    // Task 10: Search for an Element in an Array (indexOf / includes)
+    const arr10 = ["apple", "banana", "mango", "orange", "grape"];
+    const target10 = "mango";
+    const foundIndex = arr10.indexOf(target10);
+    const isPresent = arr10.includes(target10);
+    renderTask(
+      "10. Search for an Element in an Array",
+      `Array: [${arr10.join(", ")}]\nSearch "${target10}": found = ${isPresent}, index = ${foundIndex}`
+    );
+  </script>
+</body>
+</html>

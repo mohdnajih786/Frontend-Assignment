@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS Array Methods Assignment (Tasks 1-20)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+      line-height: 1.5;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      margin-top: 24px;
+      margin-bottom: 8px;
+      font-size: 16px;
+      color: #1e293b;
+    }
+
+    pre {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <h1>JavaScript Array Methods Assignment (Tasks 1 to 20)</h1>
+  <div id="output"></div>
+
+  <script>
+    const outputEl = document.getElementById("output");
+
+    function renderTask(title, details) {
+      const h2 = document.createElement("h2");
+      h2.textContent = title;
+
+      const pre = document.createElement("pre");
+      pre.textContent = details;
+
+      outputEl.appendChild(h2);
+      outputEl.appendChild(pre);
+      console.log(title + "\n" + details);
+    }
+
+    // 1. Insert multiple elements using splice()
+    const t1 = ["a", "b", "e", "f"];
+    t1.splice(2, 0, "c", "d");
+    renderTask("1. Insert multiple elements using splice()", `Result: [${t1.join(", ")}]`);
+
+    // 2. Remove the last two elements using splice()
+    const t2 = [10, 20, 30, 40, 50];
+    const removedLastTwo = t2.splice(-2, 2);
+    renderTask("2. Remove the last two elements using splice()", `Removed: [${removedLastTwo.join(", ")}]\nRemaining: [${t2.join(", ")}]`);
+
+    // 3. Extract the last four elements using slice()
+    const t3 = [1, 2, 3, 4, 5, 6, 7];
+    const lastFour = t3.slice(-4);
+    renderTask("3. Extract the last four elements using slice()", `Original: [${t3.join(", ")}]\nLast four: [${lastFour.join(", ")}]`);
+
+    // 4. Convert all strings to lowercase using map()
+    const t4 = ["HTML", "CSS", "JavaScript", "REACT"];
+    const lowerStrings = t4.map((str) => str.toLowerCase());
+    renderTask("4. Convert all strings to lowercase using map()", `Result: [${lowerStrings.join(", ")}]`);
+
+    // 5. Add 100 to every number using map()
+    const t5 = [5, 15, 25, 35];
+    const plusHundred = t5.map((num) => num + 100);
+    renderTask("5. Add 100 to every number using map()", `Result: [${plusHundred.join(", ")}]`);
+
+    // 6. Filter all odd numbers
+    const t6 = [11, 22, 33, 44, 55, 66];
+    const oddNumbers = t6.filter((num) => num % 2 !== 0);
+    renderTask("6. Filter all odd numbers", `Odd numbers: [${oddNumbers.join(", ")}]`);
+
+    // 7. Filter names starting with A
+    const t7 = ["Aarav", "Bala", "Ananya", "Karthik", "Arjun"];
+    const namesStartingWithA = t7.filter((name) => name.startsWith("A"));
+    renderTask("7. Filter names starting with A", `Names starting with A: [${namesStartingWithA.join(", ")}]`);
+
+    // 8. Find the first negative number
+    const t8 = [12, 7, 0, -4, -9, 3];
+    const firstNegative = t8.find((num) => num < 0);
+    renderTask("8. Find the first negative number", `First negative number: ${firstNegative}`);
+
+    // 9. Find the first string with more than five characters
+    const t9 = ["cat", "apple", "banana", "cherry", "fig"];
+    const firstLongString = t9.find((str) => str.length > 5);
+    renderTask("9. Find the first string with more than five characters", `First string (> 5 chars): ${firstLongString}`);
+
+    // 10. Calculate the average using reduce()
+    const t10 = [80, 90, 70, 85, 75];
+    const total10 = t10.reduce((sum, val) => sum + val, 0);
+    const average10 = total10 / t10.length;
+    renderTask("10. Calculate the average using reduce()", `Numbers: [${t10.join(", ")}]\nAverage: ${average10}`);
+
+    // 11. Count total characters in an array of strings using reduce()
+    const t11 = ["Hello", "World", "JS"];
+    const totalChars = t11.reduce((count, word) => count + word.length, 0);
+    renderTask("11. Count total characters in an array of strings using reduce()", `Words: [${t11.join(", ")}]\nTotal characters: ${totalChars}`);
+
+    // 12. Find the minimum value using reduce()
+    const t12 = [45, 12, 88, 7, 34];
+    const minValue = t12.reduce((min, curr) => (curr < min ? curr : min), t12[0]);
+    renderTask("12. Find the minimum value using reduce()", `Numbers: [${t12.join(", ")}]\nMinimum value: ${minValue}`);
+
+    // 13. Use map() to calculate 18% GST for product prices
+    const t13 = [1000, 2500, 500];
+    const gstDetails = t13.map((price) => {
+      const gst = price * 0.18;
+      return `Base: ₹${price}, GST (18%): ₹${gst}, Total: ₹${price + gst}`;
+    });
+    renderTask("13. Use map() to calculate 18% GST for product prices", gstDetails.join("\n"));
+
+    // 14. Filter students who scored above 75 marks
+    const t14 = [
+      { name: "Divya", marks: 92 },
+      { name: "Rohan", marks: 68 },
+      { name: "Meera", marks: 76 },
+      { name: "Vikram", marks: 84 }
+    ];
+    const topStudents = t14.filter((student) => student.marks > 75);
+    renderTask(
+      "14. Filter students who scored above 75 marks",
+      topStudents.map((s) => `${s.name}: ${s.marks}`).join(", ")
+    );
+
+    // 15. Find the first employee whose salary is above ₹50,000
+    const t15 = [
+      { name: "Suresh", salary: 38000 },
+      { name: "Priya", salary: 55000 },
+      { name: "Naveen", salary: 72000 }
+    ];
+    const highEarner = t15.find((emp) => emp.salary > 50000);
+    renderTask(
+      "15. Find the first employee whose salary is above ₹50,000",
+      `First employee (> ₹50,000): ${highEarner.name} (₹${highEarner.salary})`
+    );
+
+    // 16. Remove the middle element using splice()
+    const t16 = [10, 20, 30, 40, 50];
+    const middleIndex = Math.floor(t16.length / 2);
+    const removedMiddle = t16.splice(middleIndex, 1);
+    renderTask("16. Remove the middle element using splice()", `Removed middle: ${removedMiddle[0]}\nRemaining: [${t16.join(", ")}]`);
+
+    // 17. Replace two elements using splice()
+    const t17 = ["red", "green", "blue", "yellow"];
+    const replacedTwo = t17.splice(1, 2, "purple", "orange");
+    renderTask("17. Replace two elements using splice()", `Replaced: [${replacedTwo.join(", ")}]\nUpdated array: [${t17.join(", ")}]`);
+
+    // 18. Copy part of an array using slice()
+    const t18 = ["mon", "tue", "wed", "thu", "fri", "sat"];
+    const copiedSlice = t18.slice(1, 4);
+    renderTask("18. Copy part of an array using slice()", `Original: [${t18.join(", ")}]\nCopied slice(1, 4): [${copiedSlice.join(", ")}]`);
+
+    // 19. Use map() to create an array of cubes
+    const t19 = [1, 2, 3, 4, 5];
+    const cubes = t19.map((n) => n ** 3);
+    renderTask("19. Use map() to create an array of cubes", `Numbers: [${t19.join(", ")}]\nCubes: [${cubes.join(", ")}]`);
+
+    // 20. Combine filter() and map() to double only even numbers
+    const t20 = [1, 2, 3, 4, 5, 6, 7, 8];
+    const doubledEvens = t20.filter((n) => n % 2 === 0).map((n) => n * 2);
+    renderTask("20. Combine filter() and map() to double only even numbers", `Original: [${t20.join(", ")}]\nDoubled evens: [${doubledEvens.join(", ")}]`);
+  </script>
+</body>
+</html>

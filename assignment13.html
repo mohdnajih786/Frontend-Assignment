@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS Loops Assignments (for, while, do...while)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+      line-height: 1.5;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    h2 {
+      margin-top: 28px;
+      margin-bottom: 8px;
+      font-size: 17px;
+      color: #1e293b;
+    }
+
+    pre {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div id="output"></div>
+
+  <script>
+    const outputEl = document.getElementById("output");
+
+    function renderTask(title, forRes, whileRes, doWhileRes) {
+      const h2 = document.createElement("h2");
+      h2.textContent = title;
+
+      const pre = document.createElement("pre");
+      const text = [
+        `for loop      : ${forRes}`,
+        `while loop    : ${whileRes}`,
+        `do...while    : ${doWhileRes}`
+      ].join("\n");
+      pre.textContent = text;
+
+      outputEl.appendChild(h2);
+      outputEl.appendChild(pre);
+      console.log(title + "\n" + text);
+    }
+
+    function factorial(n) {
+      let fact = 1;
+      for (let i = 2; i <= n; i++) fact *= i;
+      return fact;
+    }
+
+    // Task 1: Series of 1 to 20
+    let t1For = [], t1While = [], t1Do = [];
+    for (let i = 1; i <= 20; i++) t1For.push(i);
+    let w1 = 1;
+    while (w1 <= 20) { t1While.push(w1); w1++; }
+    let d1 = 1;
+    do { t1Do.push(d1); d1++; } while (d1 <= 20);
+    renderTask("Task 1: Series of 1 to 20", t1For.join(" "), t1While.join(" "), t1Do.join(" "));
+
+    // Task 2: Odd series 1 to 20
+    let t2For = [], t2While = [], t2Do = [];
+    for (let i = 1; i <= 20; i += 2) t2For.push(i);
+    let w2 = 1;
+    while (w2 <= 20) { t2While.push(w2); w2 += 2; }
+    let d2 = 1;
+    do { t2Do.push(d2); d2 += 2; } while (d2 <= 20);
+    renderTask("Task 2: Odd series 1 to 20", t2For.join(" "), t2While.join(" "), t2Do.join(" "));
+
+    // Task 3: Even series 0 to 20
+    let t3For = [], t3While = [], t3Do = [];
+    for (let i = 0; i <= 20; i += 2) t3For.push(i);
+    let w3 = 0;
+    while (w3 <= 20) { t3While.push(w3); w3 += 2; }
+    let d3 = 0;
+    do { t3Do.push(d3); d3 += 2; } while (d3 <= 20);
+    renderTask("Task 3: Even series 0 to 20", t3For.join(" "), t3While.join(" "), t3Do.join(" "));
+
+    // Task 4: Multiples of 5 series (0 to 25)
+    let t4For = [], t4While = [], t4Do = [];
+    for (let i = 0; i <= 25; i += 5) t4For.push(i);
+    let w4 = 0;
+    while (w4 <= 25) { t4While.push(w4); w4 += 5; }
+    let d4 = 0;
+    do { t4Do.push(d4); d4 += 5; } while (d4 <= 25);
+    renderTask("Task 4: Series of 5 (0 to 25)", t4For.join(" "), t4While.join(" "), t4Do.join(" "));
+
+    // Task 5: Sum of 1 + 2 + 3 + ... + 10
+    const n5 = 10;
+    let s5For = 0, s5While = 0, s5Do = 0;
+    for (let i = 1; i <= n5; i++) s5For += i;
+    let w5 = 1;
+    while (w5 <= n5) { s5While += w5; w5++; }
+    let d5 = 1;
+    do { s5Do += d5; d5++; } while (d5 <= n5);
+    renderTask("Task 5: Sum 1 + 2 + 3 + ... + 10", s5For, s5While, s5Do);
+
+    // Task 6: Sum of even numbers 0 + 2 + 4 + ... + 20
+    const n6 = 20;
+    let s6For = 0, s6While = 0, s6Do = 0;
+    for (let i = 0; i <= n6; i += 2) s6For += i;
+    let w6 = 0;
+    while (w6 <= n6) { s6While += w6; w6 += 2; }
+    let d6 = 0;
+    do { s6Do += d6; d6 += 2; } while (d6 <= n6);
+    renderTask("Task 6: Sum 0 + 2 + 4 + ... + 20", s6For, s6While, s6Do);
+
+    // Task 7: Sum of odd numbers 1 + 3 + 5 + ... + 19
+    const n7 = 19;
+    let s7For = 0, s7While = 0, s7Do = 0;
+    for (let i = 1; i <= n7; i += 2) s7For += i;
+    let w7 = 1;
+    while (w7 <= n7) { s7While += w7; w7 += 2; }
+    let d7 = 1;
+    do { s7Do += d7; d7 += 2; } while (d7 <= n7);
+    renderTask("Task 7: Sum 1 + 3 + 5 + ... + 19", s7For, s7While, s7Do);
+
+    // Task 8: Sum of multiples of 5 (0 + 5 + 10 + 15 + 20 + 25)
+    const n8 = 25;
+    let s8For = 0, s8While = 0, s8Do = 0;
+    for (let i = 0; i <= n8; i += 5) s8For += i;
+    let w8 = 0;
+    while (w8 <= n8) { s8While += w8; w8 += 5; }
+    let d8 = 0;
+    do { s8Do += d8; d8 += 5; } while (d8 <= n8);
+    renderTask("Task 8: Sum 0 + 5 + 10 + 15 + 20 + 25", s8For, s8While, s8Do);
+
+    // Task 9: 1/1! + 2/2! + 3/3! + 4/4! (4 terms)
+    let r9For = 0, r9While = 0, r9Do = 0;
+    for (let i = 1; i <= 4; i++) r9For += i / factorial(i);
+    let w9 = 1;
+    while (w9 <= 4) { r9While += w9 / factorial(w9); w9++; }
+    let d9 = 1;
+    do { r9Do += d9 / factorial(d9); d9++; } while (d9 <= 4);
+    renderTask("Task 9: 1/1! + 2/2! + 3/3! + 4/4!", r9For.toFixed(4), r9While.toFixed(4), r9Do.toFixed(4));
+
+    // Task 10: 0 + 2/2! + 4/4! + 6/6!
+    let r10For = 0, r10While = 0, r10Do = 0;
+    for (let i = 0; i <= 6; i += 2) r10For += i === 0 ? 0 : i / factorial(i);
+    let w10 = 0;
+    while (w10 <= 6) { r10While += w10 === 0 ? 0 : w10 / factorial(w10); w10 += 2; }
+    let d10 = 0;
+    do { r10Do += d10 === 0 ? 0 : d10 / factorial(d10); d10 += 2; } while (d10 <= 6);
+    renderTask("Task 10: 0 + 2/2! + 4/4! + 6/6!", r10For.toFixed(4), r10While.toFixed(4), r10Do.toFixed(4));
+
+    // Task 11: 1/1! + 3/3! + 5/5!
+    let r11For = 0, r11While = 0, r11Do = 0;
+    for (let i = 1; i <= 5; i += 2) r11For += i / factorial(i);
+    let w11 = 1;
+    while (w11 <= 5) { r11While += w11 / factorial(w11); w11 += 2; }
+    let d11 = 1;
+    do { r11Do += d11 / factorial(d11); d11 += 2; } while (d11 <= 5);
+    renderTask("Task 11: 1/1! + 3/3! + 5/5!", r11For.toFixed(4), r11While.toFixed(4), r11Do.toFixed(4));
+
+    // Task 12: Factorial of 5 (5! = 120)
+    const num12 = 5;
+    let f12For = 1, f12While = 1, f12Do = 1;
+    for (let i = 1; i <= num12; i++) f12For *= i;
+    let w12 = 1;
+    while (w12 <= num12) { f12While *= w12; w12++; }
+    let d12 = 1;
+    do { f12Do *= d12; d12++; } while (d12 <= num12);
+    renderTask("Task 12: Factorial of 5", f12For, f12While, f12Do);
+
+    // Task 13: Prime check for 29
+    const num13 = 29;
+    let primeFor = num13 > 1, primeWhile = num13 > 1, primeDo = num13 > 1;
+    for (let i = 2; i <= Math.sqrt(num13); i++) {
+      if (num13 % i === 0) { primeFor = false; break; }
+    }
+    let w13 = 2;
+    while (w13 <= Math.sqrt(num13)) {
+      if (num13 % w13 === 0) { primeWhile = false; break; }
+      w13++;
+    }
+    let d13 = 2;
+    if (num13 > 1 && Math.floor(Math.sqrt(num13)) >= 2) {
+      do {
+        if (num13 % d13 === 0) { primeDo = false; break; }
+        d13++;
+      } while (d13 <= Math.sqrt(num13));
+    }
+    renderTask(
+      "Task 13: Is 29 Prime?",
+      primeFor ? "29 is Prime" : "29 is Not Prime",
+      primeWhile ? "29 is Prime" : "29 is Not Prime",
+      primeDo ? "29 is Prime" : "29 is Not Prime"
+    );
+
+    // Task 14: Prime number series (1 to 30)
+    function isPrime(n) {
+      if (n < 2) return false;
+      for (let i = 2; i <= Math.sqrt(n); i++) {
+        if (n % i === 0) return false;
+      }
+      return true;
+    }
+    let p14For = [], p14While = [], p14Do = [];
+    for (let i = 1; i <= 30; i++) if (isPrime(i)) p14For.push(i);
+    let w14 = 1;
+    while (w14 <= 30) { if (isPrime(w14)) p14While.push(w14); w14++; }
+    let d14 = 1;
+    do { if (isPrime(d14)) p14Do.push(d14); d14++; } while (d14 <= 30);
+    renderTask("Task 14: Prime Series (1 to 30)", p14For.join(" "), p14While.join(" "), p14Do.join(" "));
+
+    // Task 15: Armstrong check for 153
+    const num15 = 153;
+    const digits15 = String(num15).length;
+    let armFor = 0, armWhile = 0, armDo = 0;
+
+    for (let temp = num15; temp > 0; temp = Math.floor(temp / 10)) {
+      armFor += Math.pow(temp % 10, digits15);
+    }
+    let w15 = num15;
+    while (w15 > 0) {
+      armWhile += Math.pow(w15 % 10, digits15);
+      w15 = Math.floor(w15 / 10);
+    }
+    let d15 = num15;
+    do {
+      armDo += Math.pow(d15 % 10, digits15);
+      d15 = Math.floor(d15 / 10);
+    } while (d15 > 0);
+
+    renderTask(
+      "Task 15: Is 153 Armstrong?",
+      armFor === num15 ? "153 is Armstrong" : "153 is Not Armstrong",
+      armWhile === num15 ? "153 is Armstrong" : "153 is Not Armstrong",
+      armDo === num15 ? "153 is Armstrong" : "153 is Not Armstrong"
+    );
+
+    // Task 16: Armstrong series (1 to 500)
+    function isArmstrong(n) {
+      const len = String(n).length;
+      let sum = 0;
+      for (let t = n; t > 0; t = Math.floor(t / 10)) {
+        sum += Math.pow(t % 10, len);
+      }
+      return sum === n;
+    }
+    let a16For = [], a16While = [], a16Do = [];
+    for (let i = 1; i <= 500; i++) if (isArmstrong(i)) a16For.push(i);
+    let w16 = 1;
+    while (w16 <= 500) { if (isArmstrong(w16)) a16While.push(w16); w16++; }
+    let d16 = 1;
+    do { if (isArmstrong(d16)) a16Do.push(d16); d16++; } while (d16 <= 500);
+    renderTask("Task 16: Armstrong Series (1 to 500)", a16For.join(" "), a16While.join(" "), a16Do.join(" "));
+
+    // Task 17: Fibonacci series (8 terms: 0 1 1 2 3 5 8 13)
+    const terms17 = 8;
+    let fibFor = [], a = 0, b = 1;
+    for (let i = 0; i < terms17; i++) {
+      fibFor.push(a);
+      [a, b] = [b, a + b];
+    }
+    let fibWhile = [], wa = 0, wb = 1, wc = 0;
+    while (wc < terms17) {
+      fibWhile.push(wa);
+      [wa, wb] = [wb, wa + wb];
+      wc++;
+    }
+    let fibDo = [], da = 0, db = 1, dc = 0;
+    do {
+      fibDo.push(da);
+      [da, db] = [db, da + db];
+      dc++;
+    } while (dc < terms17);
+    renderTask("Task 17: Fibonacci Series (8 terms)", fibFor.join(" "), fibWhile.join(" "), fibDo.join(" "));
+
+    // Task 18: Multiplication table of 5 (1 to 10)
+    let t18For = [], t18While = [], t18Do = [];
+    for (let i = 1; i <= 10; i++) t18For.push(`${i} * 5 = ${i * 5}`);
+    let w18 = 1;
+    while (w18 <= 10) { t18While.push(`${w18} * 5 = ${w18 * 5}`); w18++; }
+    let d18 = 1;
+    do { t18Do.push(`${d18} * 5 = ${d18 * 5}`); d18++; } while (d18 <= 10);
+    renderTask("Task 18: Table of 5", t18For.join(" | "), t18While.join(" | "), t18Do.join(" | "));
+
+    // Task 19: Sum of digits of 12345
+    const num19 = 12345;
+    let sum19For = 0, sum19While = 0, sum19Do = 0;
+    for (let t = num19; t > 0; t = Math.floor(t / 10)) sum19For += t % 10;
+    let w19 = num19;
+    while (w19 > 0) { sum19While += w19 % 10; w19 = Math.floor(w19 / 10); }
+    let d19 = num19;
+    do { sum19Do += d19 % 10; d19 = Math.floor(d19 / 10); } while (d19 > 0);
+    renderTask("Task 19: Sum of Digits of 12345", sum19For, sum19While, sum19Do);
+
+    // Task 20: Palindrome check for "BAAB" and "MALAYALAM"
+    function checkPalindromeFor(str) {
+      let rev = "";
+      for (let i = str.length - 1; i >= 0; i--) rev += str[i];
+      return `${str} -> ${rev === str ? "Palindrome" : "Not Palindrome"}`;
+    }
+    function checkPalindromeWhile(str) {
+      let rev = "", i = str.length - 1;
+      while (i >= 0) { rev += str[i]; i--; }
+      return `${str} -> ${rev === str ? "Palindrome" : "Not Palindrome"}`;
+    }
+    function checkPalindromeDo(str) {
+      let rev = "", i = str.length - 1;
+      do { rev += str[i]; i--; } while (i >= 0);
+      return `${str} -> ${rev === str ? "Palindrome" : "Not Palindrome"}`;
+    }
+    renderTask(
+      "Task 20: Palindrome Check (BAAB, MALAYALAM)",
+      `${checkPalindromeFor("BAAB")}, ${checkPalindromeFor("MALAYALAM")}`,
+      `${checkPalindromeWhile("BAAB")}, ${checkPalindromeWhile("MALAYALAM")}`,
+      `${checkPalindromeDo("BAAB")}, ${checkPalindromeDo("MALAYALAM")}`
+    );
+  </script>
+</body>
+</html>

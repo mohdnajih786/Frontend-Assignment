@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS Sync vs Async, Timers &amp; Callbacks</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+      line-height: 1.5;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 4px;
+    }
+
+    section {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 16px;
+      color: #1e293b;
+    }
+
+    button {
+      padding: 7px 14px;
+      margin-right: 8px;
+      margin-top: 6px;
+      cursor: pointer;
+    }
+
+    pre {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Part 1: setTimeout Tasks (1 to 5)</h1>
+
+  <section>
+    <h2>setTimeout 1: Print "Hello World" after 3 seconds</h2>
+    <p id="st1-out">Waiting 3 seconds...</p>
+  </section>
+
+  <section>
+    <h2>setTimeout 2: Countdown from 5 to 1</h2>
+    <p id="st2-out">Starting countdown...</p>
+  </section>
+
+  <section>
+    <h2>setTimeout 3: Log "Loading...", then after 2s log "Loaded"</h2>
+    <p id="st3-out">Ready</p>
+  </section>
+
+  <section>
+    <h2>setTimeout 4: Loop Pitfall with var vs Fix with let / Closure</h2>
+    <pre id="st4-out"></pre>
+  </section>
+
+  <section>
+    <h2>setTimeout 5: Cancel setTimeout using clearTimeout</h2>
+    <button id="st5-cancel-btn">Cancel Pending Timer</button>
+    <p id="st5-out">Timer scheduled for 5 seconds...</p>
+  </section>
+
+  <h1>Part 2: setInterval Tasks (1 to 5)</h1>
+
+  <section>
+    <h2>setInterval 1: Print "Hello" every 1 second</h2>
+    <button id="si1-stop-btn">Stop Hello Interval</button>
+    <p id="si1-out">Count: 0</p>
+  </section>
+
+  <section>
+    <h2>setInterval 2: Digital Clock every 1 second</h2>
+    <p id="si2-out">--:--:--</p>
+  </section>
+
+  <section>
+    <h2>setInterval 3: Print 1 to 5 and Stop</h2>
+    <p id="si3-out">Starting...</p>
+  </section>
+
+  <section>
+    <h2>setInterval 4: Counter Increasing Every Second (Stops at 10)</h2>
+    <p id="si4-out">Counter: 0</p>
+  </section>
+
+  <section>
+    <h2>setInterval 5: Stop Interval After 5 Seconds using clearInterval</h2>
+    <p id="si5-out">Running...</p>
+  </section>
+
+  <h1>Part 3: Callback Function Tasks (1 to 6)</h1>
+
+  <section>
+    <h2>Callback 1: calculate() Addition</h2>
+    <pre id="cb1-out"></pre>
+  </section>
+
+  <section>
+    <h2>Callback 2: greetUser() Welcome Message</h2>
+    <pre id="cb2-out"></pre>
+  </section>
+
+  <section>
+    <h2>Callback 3: processArray() Double Each Element</h2>
+    <pre id="cb3-out"></pre>
+  </section>
+
+  <section>
+    <h2>Callback 4: findNumber() First Even Number</h2>
+    <pre id="cb4-out"></pre>
+  </section>
+
+  <section>
+    <h2>Callback 5: removeNegative() Remove Negative Values</h2>
+    <pre id="cb5-out"></pre>
+  </section>
+
+  <section>
+    <h2>Callback 6: checkEligibility() Voting Eligibility</h2>
+    <pre id="cb6-out"></pre>
+  </section>
+
+  <script>
+    // ==========================================
+    // PART 1: setTimeout TASKS (1 - 5)
+    // ==========================================
+
+    // 1. Print "Hello World" after 3 seconds using setTimeout
+    setTimeout(() => {
+      console.log("Hello World");
+      document.getElementById("st1-out").textContent = "Hello World";
+    }, 3000);
+
+    // 2. Create a countdown from 5 to 1 using multiple setTimeout calls
+    const st2El = document.getElementById("st2-out");
+    for (let count = 5; count >= 1; count--) {
+      const delay = (6 - count) * 1000;
+      setTimeout(() => {
+        console.log("Countdown:", count);
+        st2El.textContent = `Countdown: ${count}`;
+      }, delay);
+    }
+
+    // 3. Log "Loading...", then after 2 seconds log "Loaded"
+    function loadData() {
+      const st3El = document.getElementById("st3-out");
+      console.log("Loading...");
+      st3El.textContent = "Loading...";
+
+      setTimeout(() => {
+        console.log("Loaded");
+        st3El.textContent = "Loaded";
+      }, 2000);
+    }
+    loadData();
+
+    // 4. setTimeout inside a loop: var issue vs let and closure fixes
+    const varLogs = [];
+    for (var i = 1; i <= 3; i++) {
+      setTimeout(() => {
+        varLogs.push(i); // Logs 4, 4, 4 because var is function-scoped
+      }, 100);
+    }
+
+    const letLogs = [];
+    for (let j = 1; j <= 3; j++) {
+      setTimeout(() => {
+        letLogs.push(j); // Logs 1, 2, 3 because let creates a new binding per iteration
+      }, 100);
+    }
+
+    const closureLogs = [];
+    for (var k = 1; k <= 3; k++) {
+      ((captured) => {
+        setTimeout(() => {
+          closureLogs.push(captured); // Logs 1, 2, 3 via closure
+        }, 100);
+      })(k);
+    }
+
+    setTimeout(() => {
+      const summary = [
+        `With var (buggy)   : [${varLogs.join(", ")}] (loop finished before timers ran)`,
+        `With let (fixed)   : [${letLogs.join(", ")}]`,
+        `With closure (fixed): [${closureLogs.join(", ")}]`
+      ].join("\n");
+      console.log("Task 4 Loop Fix:\n" + summary);
+      document.getElementById("st4-out").textContent = summary;
+    }, 250);
+
+    // 5. Cancel a setTimeout before it executes using clearTimeout
+    const st5Out = document.getElementById("st5-out");
+    const cancelableTimer = setTimeout(() => {
+      console.log("This message will not appear if cancelled.");
+      st5Out.textContent = "Timer executed!";
+    }, 5000);
+
+    document.getElementById("st5-cancel-btn").addEventListener("click", () => {
+      clearTimeout(cancelableTimer);
+      console.log("setTimeout cancelled via clearTimeout.");
+      st5Out.textContent = "Cancelled before execution using clearTimeout().";
+    });
+
+    // ==========================================
+    // PART 2: setInterval TASKS (1 - 5)
+    // ==========================================
+
+    // 1. Print "Hello" every 1 second using setInterval
+    let helloCount = 0;
+    const helloInterval = setInterval(() => {
+      helloCount++;
+      console.log("Hello");
+      document.getElementById("si1-out").textContent = `Hello (#${helloCount})`;
+    }, 1000);
+
+    document.getElementById("si1-stop-btn").addEventListener("click", () => {
+      clearInterval(helloInterval);
+      document.getElementById("si1-out").textContent += " [Stopped]";
+    });
+
+    // 2. Digital clock logging current time every second
+    const clockEl = document.getElementById("si2-out");
+    setInterval(() => {
+      const nowTime = new Date().toLocaleTimeString();
+      console.log("Clock:", nowTime);
+      clockEl.textContent = nowTime;
+    }, 1000);
+
+    // 3. Print numbers from 1 to 5 using setInterval, then stop it
+    let n3 = 1;
+    const seq3 = [];
+    const si3Id = setInterval(() => {
+      seq3.push(n3);
+      console.log("1..5 step:", n3);
+      document.getElementById("si3-out").textContent = `Printed: ${seq3.join(" ")}`;
+      if (n3 === 5) {
+        clearInterval(si3Id);
+      }
+      n3++;
+    }, 1000);
+
+    // 4. Counter increasing every second and stopping when it reaches 10
+    let counter4 = 0;
+    const si4Id = setInterval(() => {
+      counter4++;
+      console.log("Counter:", counter4);
+      document.getElementById("si4-out").textContent = `Counter: ${counter4}${counter4 === 10 ? " (Reached 10, stopped)" : ""}`;
+      if (counter4 >= 10) {
+        clearInterval(si4Id);
+      }
+    }, 1000);
+
+    // 5. Start an interval and stop it after 5 seconds using clearInterval
+    let ticks5 = 0;
+    const si5Id = setInterval(() => {
+      ticks5++;
+      console.log("5s interval tick:", ticks5);
+      document.getElementById("si5-out").textContent = `Ticks so far: ${ticks5}`;
+    }, 1000);
+
+    setTimeout(() => {
+      clearInterval(si5Id);
+      console.log("Interval stopped after 5 seconds.");
+      document.getElementById("si5-out").textContent = `Stopped after 5 seconds. Total ticks: ${ticks5}`;
+    }, 5000);
+
+    // ==========================================
+    // PART 3: CALLBACK FUNCTION TASKS (1 - 6)
+    // ==========================================
+
+    // 1. calculate() accepting two numbers and a callback for addition
+    function calculate(a, b, callback) {
+      return callback(a, b);
+    }
+    const addCallback = (x, y) => x + y;
+    const cb1Result = calculate(24, 18, addCallback);
+    console.log("Callback 1 (24 + 18):", cb1Result);
+    document.getElementById("cb1-out").textContent = `calculate(24, 18, add) = ${cb1Result}`;
+
+    // 2. greetUser() accepting name and callback displaying welcome message
+    function greetUser(name, callback) {
+      return callback(name);
+    }
+    const showWelcome = (user) => `Welcome, ${user}! Glad to have you here.`;
+    const cb2Result = greetUser("Karthik", showWelcome);
+    console.log("Callback 2:", cb2Result);
+    document.getElementById("cb2-out").textContent = cb2Result;
+
+    // 3. processArray() accepting an array and callback to double each element
+    function processArray(arr, callback) {
+      return callback(arr);
+    }
+    const doubleAll = (nums) => nums.map((n) => n * 2);
+    const input3 = [1, 2, 3, 4, 5];
+    const cb3Result = processArray(input3, doubleAll);
+    console.log("Callback 3:", cb3Result);
+    document.getElementById("cb3-out").textContent = `Input: [${input3.join(", ")}]\nDoubled: [${cb3Result.join(", ")}]`;
+
+    // 4. findNumber() accepting an array and callback to find first even number
+    function findNumber(arr, callback) {
+      return callback(arr);
+    }
+    const firstEven = (nums) => nums.find((n) => n % 2 === 0);
+    const input4 = [7, 13, 22, 9, 14];
+    const cb4Result = findNumber(input4, firstEven);
+    console.log("Callback 4:", cb4Result);
+    document.getElementById("cb4-out").textContent = `Array: [${input4.join(", ")}]\nFirst even number: ${cb4Result}`;
+
+    // 5. removeNegative() accepting an array and callback to remove negative values
+    function removeNegative(arr, callback) {
+      return callback(arr);
+    }
+    const filterNonNegative = (nums) => nums.filter((n) => n >= 0);
+    const input5 = [10, -5, 0, -12, 8, -1, 4];
+    const cb5Result = removeNegative(input5, filterNonNegative);
+    console.log("Callback 5:", cb5Result);
+    document.getElementById("cb5-out").textContent = `Original: [${input5.join(", ")}]\nWithout negatives: [${cb5Result.join(", ")}]`;
+
+    // 6. checkEligibility() accepting age and callback displaying voting eligibility
+    function checkEligibility(age, callback) {
+      return callback(age);
+    }
+    const votingMessage = (personAge) =>
+      personAge >= 18
+        ? `Age ${personAge}: Eligible to vote.`
+        : `Age ${personAge}: Not eligible to vote yet.`;
+    const cb6Result = `${votingMessage(20)}\n${votingMessage(16)}`;
+    console.log("Callback 6:\n" + cb6Result);
+    document.getElementById("cb6-out").textContent = cb6Result;
+  </script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS Classes &amp; Objects</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+      line-height: 1.5;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    section {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 16px;
+      color: #1e293b;
+    }
+
+    pre {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 13px;
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Day 17: JS Classes &amp; Objects Assignment</h1>
+  <div id="output"></div>
+
+  <script>
+    const outputEl = document.getElementById("output");
+
+    function renderTask(title, text) {
+      const section = document.createElement("section");
+      const h2 = document.createElement("h2");
+      h2.textContent = title;
+      const pre = document.createElement("pre");
+      pre.textContent = text;
+      section.appendChild(h2);
+      section.appendChild(pre);
+      outputEl.appendChild(section);
+      console.log(title + "\n" + text);
+    }
+
+    // Task 1: Person Class
+    class Person {
+      constructor(name, age) {
+        this.name = name;
+        this.age = age;
+      }
+
+      greet() {
+        return `Hi, my name is ${this.name} and I am ${this.age} years old.`;
+      }
+    }
+
+    const person1 = new Person("Alex", 25);
+    renderTask("Task 1: Person Class", person1.greet());
+
+    // Task 2: Student Grade System
+    class Student {
+      constructor(name, marks) {
+        this.name = name;
+        this.marks = marks;
+      }
+
+      getGrade() {
+        if (this.marks >= 90) return "A";
+        if (this.marks >= 75) return "B";
+        if (this.marks >= 50) return "C";
+        return "Fail";
+      }
+    }
+
+    const student1 = new Student("Neha", 92);
+    const student2 = new Student("Ravi", 67);
+    const student3 = new Student("Kiran", 42);
+    const t2Log = [student1, student2, student3]
+      .map((s) => `${s.name} (Marks: ${s.marks}) -> Grade: ${s.getGrade()}`)
+      .join("\n");
+    renderTask("Task 2: Student Grade System", t2Log);
+
+    // Task 3: Bank Account
+    class BankAccount {
+      constructor(accountHolder, balance = 0) {
+        this.accountHolder = accountHolder;
+        this.balance = balance;
+      }
+
+      deposit(amount) {
+        if (amount <= 0) {
+          return "Deposit amount must be greater than zero.";
+        }
+        this.balance += amount;
+        return `Deposited ₹${amount}. ${this.checkBalance()}`;
+      }
+
+      withdraw(amount) {
+        if (amount <= 0) {
+          return "Withdrawal amount must be greater than zero.";
+        }
+        if (amount > this.balance) {
+          return `Withdrawal of ₹${amount} blocked: insufficient funds. ${this.checkBalance()}`;
+        }
+        this.balance -= amount;
+        return `Withdrew ₹${amount}. ${this.checkBalance()}`;
+      }
+
+      checkBalance() {
+        return `Current balance for ${this.accountHolder}: ₹${this.balance}`;
+      }
+    }
+
+    const acct = new BankAccount("Ananya", 5000);
+    const t3Log = [
+      acct.checkBalance(),
+      acct.deposit(2500),
+      acct.withdraw(3000),
+      acct.withdraw(10000)
+    ].join("\n");
+    renderTask("Task 3: Bank Account", t3Log);
+
+    // Task 4: Employee -> Manager
+    class Employee {
+      constructor(name, salary) {
+        this.name = name;
+        this.salary = salary;
+      }
+
+      getDetails() {
+        return `Employee: ${this.name}, Salary: ₹${this.salary}`;
+      }
+    }
+
+    class Manager extends Employee {
+      constructor(name, salary, department) {
+        super(name, salary);
+        this.department = department;
+      }
+
+      getDetails() {
+        return `${super.getDetails()}, Department: ${this.department}`;
+      }
+    }
+
+    const emp = new Employee("Arjun", 45000);
+    const mgr = new Manager("Priya", 85000, "Engineering");
+    renderTask("Task 4: Employee -> Manager", `${emp.getDetails()}\n${mgr.getDetails()}`);
+
+    // Task 5: Shape -> Rectangle
+    class Shape {
+      getArea() {
+        return 0;
+      }
+    }
+
+    class Rectangle extends Shape {
+      constructor(length, width) {
+        super();
+        this.length = length;
+        this.width = width;
+      }
+
+      getArea() {
+        return this.length * this.width;
+      }
+    }
+
+    const genericShape = new Shape();
+    const rect = new Rectangle(12, 8);
+    renderTask(
+      "Task 5: Shape -> Rectangle",
+      `Shape area: ${genericShape.getArea()}\nRectangle (12 x 8) area: ${rect.getArea()}`
+    );
+
+    // Task 6: Vehicle -> ElectricCar
+    class Vehicle {
+      constructor(brand, speed = 0) {
+        this.brand = brand;
+        this.speed = speed;
+      }
+
+      accelerate(value) {
+        this.speed += value;
+        return `${this.brand} accelerated by ${value} km/h. Current speed: ${this.speed} km/h.`;
+      }
+    }
+
+    class ElectricCar extends Vehicle {
+      constructor(brand, speed, batteryLevel) {
+        super(brand, speed);
+        this.batteryLevel = batteryLevel;
+      }
+
+      chargeBattery() {
+        this.batteryLevel = 100;
+        return `${this.brand} battery charged to ${this.batteryLevel}%.`;
+      }
+    }
+
+    const ev = new ElectricCar("Nexon EV", 40, 65);
+    renderTask(
+      "Task 6: Vehicle -> ElectricCar",
+      `${ev.accelerate(25)}\n${ev.chargeBattery()}`
+    );
+
+    // Task 7: User -> Admin (Access Control)
+    class User {
+      constructor(username) {
+        this.username = username;
+      }
+
+      login() {
+        return `User "${this.username}" logged in.`;
+      }
+    }
+
+    class Admin extends User {
+      constructor(username) {
+        super(username);
+      }
+
+      login() {
+        return `Admin "${this.username}" logged in with full access privileges.`;
+      }
+
+      deleteUser(targetUsername) {
+        return `Admin "${this.username}" deleted user account "${targetUsername}".`;
+      }
+    }
+
+    const normalUser = new User("rahul_k");
+    const adminUser = new Admin("root_admin");
+    renderTask(
+      "Task 7: User -> Admin (Access Control)",
+      `${normalUser.login()}\n${adminUser.login()}\n${adminUser.deleteUser("rahul_k")}`
+    );
+  </script>
+</body>
+</html>

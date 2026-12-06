@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> JS DOM Assignment Tasks</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+      line-height: 1.5;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    section {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 17px;
+      color: #1e293b;
+    }
+
+    button {
+      padding: 8px 14px;
+      margin-top: 8px;
+      margin-right: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <section>
+    <h2>Task 1: Change Heading Text using getElementById()</h2>
+    <h3 id="task1-heading">Original Heading Text</h3>
+    <button id="task1-btn">Change Heading</button>
+  </section>
+
+  <section>
+    <h2>Task 2: Change Paragraph Colour and Font Size using getElementById()</h2>
+    <p id="task2-para">This paragraph will turn blue and grow larger when clicked.</p>
+    <button id="task2-btn">Style Paragraph</button>
+  </section>
+
+  <section>
+    <h2>Task 3: Change All Paragraphs to Green using getElementsByTagName()</h2>
+    <div id="task3-container">
+      <p>First paragraph in Task 3.</p>
+      <p>Second paragraph in Task 3.</p>
+      <p>Third paragraph in Task 3.</p>
+      <p>Fourth paragraph in Task 3.</p>
+    </div>
+    <button id="task3-btn">Make Paragraphs Green</button>
+  </section>
+
+  <section>
+    <h2>Task 4: Count List Items using getElementsByTagName()</h2>
+    <ul id="task4-list">
+      <li>Item 1</li>
+      <li>Item 2</li>
+      <li>Item 3</li>
+      <li>Item 4</li>
+      <li>Item 5</li>
+    </ul>
+    <button id="task4-btn">Count List Items</button>
+    <p id="task4-result"></p>
+  </section>
+
+  <section>
+    <h2>Task 5: Change Background Colour using getElementsByClassName()</h2>
+    <p class="task5-box">Class paragraph one.</p>
+    <p class="task5-box">Class paragraph two.</p>
+    <p class="task5-box">Class paragraph three.</p>
+    <button id="task5-btn">Highlight Class Paragraphs</button>
+  </section>
+
+  <section>
+    <h2>Task 6: Disable Class Buttons using getElementsByClassName()</h2>
+    <button class="target-btn">Action Button 1</button>
+    <button class="target-btn">Action Button 2</button>
+    <button class="target-btn">Action Button 3</button>
+    <button class="target-btn">Action Button 4</button>
+    <br />
+    <button id="disable-all-btn">Disable All Above Buttons</button>
+  </section>
+
+  <section>
+    <h2>Task 7: Change Heading Text using querySelector()</h2>
+    <h3 id="task7-title">Initial Title for querySelector()</h3>
+    <button id="task7-btn">Update with querySelector()</button>
+  </section>
+
+  <section>
+    <h2>Task 8: Update Colour and Font Style using querySelectorAll()</h2>
+    <span class="task8-item">One</span> |
+    <span class="task8-item">Two</span> |
+    <span class="task8-item">Three</span> |
+    <span class="task8-item">Four</span> |
+    <span class="task8-item">Five</span>
+    <br />
+    <button id="task8-btn">Style All Five Elements</button>
+  </section>
+
+  <script>
+    // Task 1
+    document.getElementById("task1-btn").addEventListener("click", () => {
+      const heading = document.getElementById("task1-heading");
+      heading.textContent = "Heading Updated via getElementById()!";
+    });
+
+    // Task 2
+    document.getElementById("task2-btn").addEventListener("click", () => {
+      const para = document.getElementById("task2-para");
+      para.style.color = "blue";
+      para.style.fontSize = "22px";
+    });
+
+    // Task 3
+    document.getElementById("task3-btn").addEventListener("click", () => {
+      const container = document.getElementById("task3-container");
+      const paragraphs = container.getElementsByTagName("p");
+      for (let i = 0; i < paragraphs.length; i++) {
+        paragraphs[i].style.color = "green";
+      }
+    });
+
+    // Task 4
+    document.getElementById("task4-btn").addEventListener("click", () => {
+      const list = document.getElementById("task4-list");
+      const items = list.getElementsByTagName("li");
+      document.getElementById("task4-result").textContent =
+        `Total list items: ${items.length}`;
+    });
+
+    // Task 5
+    document.getElementById("task5-btn").addEventListener("click", () => {
+      const boxes = document.getElementsByClassName("task5-box");
+      for (let i = 0; i < boxes.length; i++) {
+        boxes[i].style.backgroundColor = "#fef08a";
+      }
+    });
+
+    // Task 6
+    document.getElementById("disable-all-btn").addEventListener("click", () => {
+      const actionButtons = document.getElementsByClassName("target-btn");
+      for (let i = 0; i < actionButtons.length; i++) {
+        actionButtons[i].disabled = true;
+      }
+    });
+
+    // Task 7
+    document.getElementById("task7-btn").addEventListener("click", () => {
+      const titleEl = document.querySelector("#task7-title");
+      titleEl.textContent = "Updated Title Selected by querySelector()";
+    });
+
+    // Task 8
+    document.getElementById("task8-btn").addEventListener("click", () => {
+      const selectedItems = document.querySelectorAll(".task8-item");
+      selectedItems.forEach((el) => {
+        el.style.color = "#b91c1c";
+        el.style.fontStyle = "italic";
+      });
+    });
+  </script>
+</body>
+</html>

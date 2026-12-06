@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS Async/Await Assignment</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+      line-height: 1.5;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    section {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 16px;
+      color: #1e293b;
+    }
+
+    pre {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 13px;
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Day 21: JS Async/Await Assignment Tasks</h1>
+
+  <section>
+    <h2>Task 1: Basic Async Function</h2>
+    <pre id="t1-out">Waiting 2 seconds...</pre>
+  </section>
+
+  <section>
+    <h2>Task 2: Fetch User Data (API Simulation)</h2>
+    <pre id="t2-out">Fetching user data...</pre>
+  </section>
+
+  <section>
+    <h2>Task 3: Error Handling with Try-Catch</h2>
+    <pre id="t3-out">Testing loginUser...</pre>
+  </section>
+
+  <section>
+    <h2>Task 4: Sequential Async Operations</h2>
+    <pre id="t4-out">Starting order workflow...</pre>
+  </section>
+
+  <section>
+    <h2>Task 5: Real-Time Example (Fetch + Delay)</h2>
+    <pre id="t5-out">Initializing...</pre>
+  </section>
+
+  <script>
+    const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    // Task 1: Basic Async Function
+    async function runTask1() {
+      await delay(2000);
+      const message = "Async task completed after 2 seconds!";
+      console.log("Task 1:", message);
+      document.getElementById("t1-out").textContent = message;
+    }
+
+    // Task 2: Fetch User Data (API Simulation)
+    async function getUser() {
+      await delay(1500);
+      return { id: 101, name: "Rahul", email: "rahul@gmail.com" };
+    }
+
+    async function runTask2() {
+      const user = await getUser();
+      const lines = `User Name: ${user.name}\nEmail: ${user.email}`;
+      console.log("Task 2:\n" + lines);
+      document.getElementById("t2-out").textContent = lines;
+    }
+
+    // Task 3: Error Handling with Try-Catch
+    async function loginUser(isLoggedIn) {
+      await delay(1000);
+      if (isLoggedIn) {
+        return "Login successful";
+      }
+      throw new Error("Invalid credentials");
+    }
+
+    async function runTask3() {
+      const results = [];
+      try {
+        const okMsg = await loginUser(true);
+        console.log("Task 3 (success):", okMsg);
+        results.push(`Success case: ${okMsg}`);
+      } catch (err) {
+        console.error("Task 3 error:", err.message);
+        results.push(`Error: ${err.message}`);
+      }
+
+      try {
+        await loginUser(false);
+      } catch (err) {
+        console.error("Task 3 (failure):", err.message);
+        results.push(`Failure case: ${err.message}`);
+      }
+
+      document.getElementById("t3-out").textContent = results.join("\n");
+    }
+
+    // Task 4: Sequential Async Operations
+    async function getOrder() {
+      await delay(1000);
+      return "Order received";
+    }
+
+    async function processOrder() {
+      await delay(1000);
+      return "Order processed";
+    }
+
+    async function deliverOrder() {
+      await delay(1000);
+      return "Order delivered";
+    }
+
+    async function runTask4() {
+      const steps = [];
+      const step1 = await getOrder();
+      console.log(step1);
+      steps.push(step1);
+
+      const step2 = await processOrder();
+      console.log(step2);
+      steps.push(step2);
+
+      const step3 = await deliverOrder();
+      console.log(step3);
+      steps.push(step3);
+
+      document.getElementById("t4-out").textContent = steps.join("\n");
+    }
+
+    // Task 5: Real-Time Example (Fetch + Delay)
+    async function fetchProducts() {
+      await delay(2000);
+      return ["Laptop", "Mobile", "Tablet"];
+    }
+
+    async function runTask5() {
+      const t5El = document.getElementById("t5-out");
+      console.log("Loading products...");
+      t5El.textContent = "Loading products...";
+
+      const products = await fetchProducts();
+      console.log("Products:", products);
+      t5El.textContent = `Products:\n- ${products.join("\n- ")}`;
+    }
+
+    runTask1();
+    runTask2();
+    runTask3();
+    runTask4();
+    runTask5();
+  </script>
+</body>
+</html>
