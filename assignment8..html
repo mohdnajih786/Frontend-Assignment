@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Box Model Tasks</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+
+    h2 {
+      margin-top: 32px;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .task-1 {
+      width: 300px;
+      padding: 20px;
+      border: 10px solid green;
+    }
+
+    .task-2 {
+      width: 200px;
+      background-color: #eef6ff;
+    }
+
+    .task-3 {
+      width: 200px;
+      border: 2px solid red;
+    }
+
+    .task-4 {
+      width: 200px;
+      border: 2px solid #333;
+      padding: 25px;
+    }
+
+    .task-5 {
+      width: 200px;
+      border: 2px solid #333;
+      margin-left: 25px;
+      background-color: #f9f9f9;
+    }
+
+    .task-7 {
+      height: 50px;
+      width: 220px;
+      padding: 15px;
+      border: 5px solid red;
+      background-color: #fff5f5;
+    }
+
+    .task-8 {
+      width: 300px;
+      padding: 20px;
+      border: 5px solid #222;
+      margin: 10px;
+      box-sizing: content-box;
+      background-color: #f4f4f4;
+    }
+
+    .task-9 {
+      width: 600px;
+      padding: 20px;
+      border: 2px solid #222;
+      margin: 0 auto;
+      box-sizing: content-box;
+      background-color: #f0f8ff;
+    }
+
+    .task-10-container {
+      width: 600px;
+      border: 1px solid #bbb;
+      padding: 12px;
+      box-sizing: border-box;
+      display: flex;
+      gap: 10px;
+    }
+
+    .task-10-btn {
+      flex: 1;
+      box-sizing: border-box;
+      background-color: #2c3e50;
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-a {
+      padding: 6px 10px;
+    }
+
+    .btn-b {
+      padding: 14px 24px;
+    }
+
+    .btn-c {
+      padding: 20px 8px;
+    }
+
+    .task-11 {
+      width: 300px;
+      border: 2px solid #2c3e50;
+      padding-top: 40px;
+      padding-right: 10px;
+      padding-bottom: 20px;
+      padding-left: 50px;
+      background-color: #fafafa;
+    }
+  </style>
+</head>
+<body>
+  <h2>Task 1: Width 300px, padding 20px, 10px green border</h2>
+  <div class="task-1">Content inside Task 1 box.</div>
+
+  <h2>Task 2: Width 200px</h2>
+  <div class="task-2">Content inside Task 2 box.</div>
+
+  <h2>Task 3: 2px solid red border</h2>
+  <div class="task-3">Content inside Task 3 box.</div>
+
+  <h2>Task 4: 25px padding between border and content</h2>
+  <div class="task-4">Content inside Task 4 box.</div>
+
+  <h2>Task 5: 25px margin to the left</h2>
+  <div class="task-5">Content inside Task 5 box.</div>
+
+  <h2>Task 6: Total width formula (content-box)</h2>
+  <p>Total Width = width + padding-left + padding-right + border-left + border-right</p>
+
+  <h2>Task 7: Total height (50px + 2x15px + 2x5px = 90px)</h2>
+  <div class="task-7">Total height is 90px.</div>
+
+  <h2>Task 8: Total horizontal space (300 + 40 + 10 + 20 = 370px)</h2>
+  <div class="task-8">Total horizontal space including margin is 370px.</div>
+
+  <h2>Task 9: Horizontally centered 600px content-box div</h2>
+  <div class="task-9">Centered with margin: 0 auto (width 600px, padding 20px, border 2px).</div>
+
+  <h2>Task 10: Three equal-sized buttons in a 600px container</h2>
+  <div class="task-10-container">
+    <button class="task-10-btn btn-a">Button 1</button>
+    <button class="task-10-btn btn-b">Button 2</button>
+    <button class="task-10-btn btn-c">Button 3</button>
+  </div>
+
+  <h2>Task 11: Asymmetric padding (top 40px, right 10px, bottom 20px, left 50px)</h2>
+  <div class="task-11">
+    Text sits further down (40px top) and further right (50px left) than on the bottom (20px) and right (10px) sides.
+  </div>
+</body>
+</html>
