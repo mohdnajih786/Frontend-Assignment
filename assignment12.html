@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 12: JS Operators & Conditional Statements</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+      line-height: 1.6;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    h2 {
+      margin-top: 28px;
+      margin-bottom: 8px;
+      font-size: 18px;
+      color: #1e293b;
+    }
+
+    pre {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <h2>Task 1: Arithmetic Operators</h2>
+  <pre id="task1-out"></pre>
+
+  <h2>Task 2: Assignment Operators</h2>
+  <pre id="task2-out"></pre>
+
+  <h2>Task 3: Comparison Operators</h2>
+  <pre id="task3-out"></pre>
+
+  <h2>Task 4: Logical Operators</h2>
+  <pre id="task4-out"></pre>
+
+  <h2>Task 5: Ternary Operator (Even or Odd)</h2>
+  <pre id="task5-out"></pre>
+
+  <h2>Task 6: Salary Calculator</h2>
+  <pre id="task6-out"></pre>
+
+  <h2>Task 7: Grade Evaluation System</h2>
+  <pre id="task7-out"></pre>
+
+  <h2>Task 8: Login Validation</h2>
+  <pre id="task8-out"></pre>
+
+  <h2>Task 9: Electricity Bill Calculator</h2>
+  <pre id="task9-out"></pre>
+
+  <h2>Task 10: Discount Eligibility</h2>
+  <pre id="task10-out"></pre>
+
+  <script>
+    // Task 1: Arithmetic Operators
+    const a1 = 15;
+    const b1 = 4;
+    const t1Log = [
+      `Numbers: a = ${a1}, b = ${b1}`,
+      `Sum (+): ${a1 + b1}`,
+      `Difference (-): ${a1 - b1}`,
+      `Product (*): ${a1 * b1}`,
+      `Quotient (/): ${a1 / b1}`,
+      `Remainder (%): ${a1 % b1}`
+    ].join("\n");
+    console.log("Task 1:\n" + t1Log);
+    document.getElementById("task1-out").textContent = t1Log;
+
+    // Task 2: Assignment Operators
+    let num2 = 10;
+    let t2Log = `Initial value: ${num2}\n`;
+    num2 += 5;
+    t2Log += `After += 5: ${num2}\n`;
+    num2 -= 3;
+    t2Log += `After -= 3: ${num2}\n`;
+    num2 *= 2;
+    t2Log += `After *= 2: ${num2}\n`;
+    num2 /= 4;
+    t2Log += `After /= 4: ${num2}`;
+    console.log("Task 2:\n" + t2Log);
+    document.getElementById("task2-out").textContent = t2Log;
+
+    // Task 3: Comparison Operators
+    const x3 = 20;
+    const y3 = "20";
+    const t3Log = [
+      `Values: x = ${x3} (${typeof x3}), y = "${y3}" (${typeof y3})`,
+      `Loose equality (x == y): ${x3 == y3}`,
+      `Strict equality (x === y): ${x3 === y3}`,
+      `Greater than (x > Number(y)): ${x3 > Number(y3)}`,
+      `Less than or equal (x <= Number(y)): ${x3 <= Number(y3)}`
+    ].join("\n");
+    console.log("Task 3:\n" + t3Log);
+    document.getElementById("task3-out").textContent = t3Log;
+
+    // Task 4: Logical Operators
+    const isLoggedIn = true;
+    const isVerified = false;
+    const t4Log = [
+      `Booleans: isLoggedIn = ${isLoggedIn}, isVerified = ${isVerified}`,
+      `Both true (&&): ${isLoggedIn && isVerified}`,
+      `At least one true (||): ${isLoggedIn || isVerified}`,
+      `Reverse isVerified (!): ${!isVerified}`
+    ].join("\n");
+    console.log("Task 4:\n" + t4Log);
+    document.getElementById("task4-out").textContent = t4Log;
+
+    // Task 5: Ternary Operator
+    const number5 = 7;
+    const evenOddResult = (number5 % 2 === 0) ? "Even" : "Odd";
+    const t5Log = `Number: ${number5} -> ${evenOddResult}`;
+    console.log("Task 5:", t5Log);
+    document.getElementById("task5-out").textContent = t5Log;
+
+    // Task 6: Salary Calculator (Arithmetic + Assignment)
+    const basicSalary = 30000;
+    let netSalary = basicSalary;
+    const hra = (basicSalary * 20) / 100;
+    const da = (basicSalary * 10) / 100;
+    netSalary += hra + da;
+    const tax = (netSalary * 8) / 100;
+    netSalary -= tax;
+    const t6Log = [
+      `Basic Salary: ₹${basicSalary}`,
+      `HRA (20%): +₹${hra}`,
+      `DA (10%): +₹${da}`,
+      `Tax (8%): -₹${tax}`,
+      `Net Salary: ₹${netSalary}`
+    ].join("\n");
+    console.log("Task 6:\n" + t6Log);
+    document.getElementById("task6-out").textContent = t6Log;
+
+    // Task 7: Grade Evaluation System (Comparison + Logical)
+    const marks = 84;
+    let gradeMessage;
+    if (marks < 0 || marks > 100) {
+      gradeMessage = "Invalid marks. Enter a value between 0 and 100.";
+    } else if (marks >= 90 && marks <= 100) {
+      gradeMessage = `Marks: ${marks} -> Grade: A`;
+    } else if (marks >= 75 && marks <= 89) {
+      gradeMessage = `Marks: ${marks} -> Grade: B`;
+    } else if (marks >= 50 && marks <= 74) {
+      gradeMessage = `Marks: ${marks} -> Grade: C`;
+    } else {
+      gradeMessage = `Marks: ${marks} -> Fail`;
+    }
+    console.log("Task 7:", gradeMessage);
+    document.getElementById("task7-out").textContent = gradeMessage;
+
+    // Task 8: Login Validation (Logical + Comparison)
+    const storedUsername = "student01";
+    const storedPassword = "SecretPassword123";
+    const inputUsername = "student01";
+    const inputPassword = "SecretPassword123";
+
+    const loginMessage = (inputUsername === storedUsername && inputPassword === storedPassword)
+      ? "Login successful. Welcome!"
+      : "Login failed. Invalid username or password.";
+    console.log("Task 8:", loginMessage);
+    document.getElementById("task8-out").textContent = loginMessage;
+
+    // Task 9: Electricity Bill Calculator (Arithmetic + Conditional)
+    const units = 245;
+    let billAmount = 0;
+
+    if (units <= 100) {
+      billAmount = units * 5;
+    } else if (units <= 200) {
+      billAmount = (100 * 5) + ((units - 100) * 7);
+    } else {
+      billAmount = (100 * 5) + (100 * 7) + ((units - 200) * 10);
+    }
+
+    const t9Log = `Units Consumed: ${units}\nTotal Electricity Bill: ₹${billAmount}`;
+    console.log("Task 9:\n" + t9Log);
+    document.getElementById("task9-out").textContent = t9Log;
+
+    // Task 10: Discount Eligibility (Logical + Ternary)
+    const purchaseAmount = 6500;
+    const isPremiumMember = true;
+    const discountStatus = (purchaseAmount > 5000 && isPremiumMember)
+      ? "Discount Applied"
+      : "No Discount";
+    const t10Log = `Purchase Amount: ₹${purchaseAmount}, Premium Member: ${isPremiumMember} -> ${discountStatus}`;
+    console.log("Task 10:", t10Log);
+    document.getElementById("task10-out").textContent = t10Log;
+  </script>
+</body>
+</html>
